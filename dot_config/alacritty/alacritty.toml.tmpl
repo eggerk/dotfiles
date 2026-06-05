@@ -20,6 +20,7 @@ vi_mode_style = { shape = "Block" }
 [keyboard]
 bindings = [
   { key = "Q", mods = "None", mode = "Vi", action = "ToggleViMode" },
+  { key = "Return", mods = "Shift", chars = "\u001b[13;2u" }
   # TODO: can this be disabled during selection?
   # { key = "Escape", mods = "None", mode = "Vi|~Search", action = "ToggleViMode" }
 ]

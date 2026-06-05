@@ -45,10 +45,10 @@ end
 
 require('cmp_nvim_lsp').default_capabilities()
 
-vim.lsp.config('pyright', {
+vim.lsp.config('ty', {
   on_attach = lsp_on_attach,
 })
-vim.lsp.enable('pyright')
+vim.lsp.enable('ty')
 vim.lsp.config('clangd', {
   on_attach = lsp_on_attach,
   cmd = {'clangd', '--background-index'},

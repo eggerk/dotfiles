@@ -22,8 +22,8 @@ for folder in /home/eggerk/ros2_ws \
 done
 
 # ROS
-# Assume humble by default.
-ROS_DISTRO="humble"
+# Assume jazzy by default.
+ROS_DISTRO="jazzy"
 
 setupros() {
   if [ "$SHELL" = "/bin/bash" ] ; then

@@ -172,3 +172,15 @@ function activate_local_python {
     export PYTHONPATH="$add_python_path:$PYTHONPATH"
   fi
 }
+
+eval "$(direnv hook zsh)"
+export PATH="$PATH:/home/eggerk/.influxdb/"
+source /home/eggerk/.config/op/plugins.sh
+
+# --- START 7s-dotfiles snippet hook ---
+if [ -d "/home/eggerk/.config/zsh/zshrc.d" ]; then
+    for file in "/home/eggerk/.config/zsh/zshrc.d"/*.zsh(N); do
+      source "$file"
+    done
+  fi
+# ---  END  7s-dotfiles snippet hook ---

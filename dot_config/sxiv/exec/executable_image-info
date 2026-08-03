@@ -31,6 +31,7 @@ exif_data="$(exiv2 -g Exif.Photo.DateTimeOriginal \
                    -g Exif.Photo.ExposureBiasValue \
                    -g Exif.Photo.ExposureBiasValue \
                    -g Exif.Photo.ISOSpeedRatings \
+                   -g FilmMode \
                    -Pnt "$1")"
 
 extract_exif_from_string() {
@@ -46,6 +47,7 @@ focal_length_35mm="$(extract_exif_from_string FocalLengthIn35mmFilm)"
 aperture="$(extract_exif_from_string FNumber)"
 exposure="$(extract_exif_from_string ExposureTime)"
 exposure_bias="$(extract_exif_from_string ExposureBiasValue)"
+file_sim_mode="$(extract_exif_from_string FilmMode)"
 
 echo -n "${filename}${s}${filesize}${s}${geometry}"
 if [ -n "$created" ]; then
@@ -60,7 +62,7 @@ fi
 if [ -n "$focal_length" ]; then
   echo -n "$s$focal_length"
   if [ -n "$focal_length_35mm" ]; then
-    echo " ($focal_length_35mm)"
+    echo -n " ($focal_length_35mm)"
   fi
 fi
 
@@ -72,4 +74,8 @@ done
 
 if [ -n "$iso" ]; then
   echo -n "r{s}ISO $iso"
+fi
+
+if [ -n "$file_sim_mode" ]; then
+    echo -n "$s$file_sim_mode"
 fi

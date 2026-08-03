@@ -1,17 +1,19 @@
 set $dp {{.main_screen}}
 set $hdmi {{.external_screen}}
 
+exec pactl set-default-sink {{.main_audio}}
+
 output $dp mode {{.default_resolution}} scale 1
 output $hdmi disable
 
 assign [app_id="at.yrlf.wl_mirror"] workspace mirror
-workspace Mirror output $hdmi
+# workspace Mirror output $hdmi
 
-set $monitor_mode "Monitors: [1] auto, [2] mirror, [3] external"
+set $monitor_mode "Monitors: [1] main, [2] mirror, [3] external"
 mode $monitor_mode {
-  bindsym 1 exec pkill wl-mirror; output $dp mode {{.default_resolution}}; output $hdmi disable; mode "default"
-  bindsym 2 exec pkill wl-mirror; output $dp mode {{.mirror_resolution}}; output $hdmi enable; output $hdmi mode {{.mirror_resolution}}; exec wl-mirror --fullscreen $dp; mode "default"
-  bindsym 3 exec pkill wl-mirror; output $dp off ; output $hdmi enable; output $hdmi mode {{.mirror_resolution}}; mode "default"
+  bindsym 1 mode "default"; exec pkill wl-mirror; output $dp enable; output $dp mode {{.default_resolution}}; output $hdmi disable; exec "sleep 3s && pactl set-default-sink {{.main_audio}}"
+  # bindsym 2 mode "default"; exec pkill wl-mirror; output $dp mode {{.mirror_resolution}}; output $hdmi enable; output $hdmi mode {{.mirror_resolution}}; exec wl-mirror --fullscreen $dp
+  bindsym 3 mode "default"; output $hdmi enable; output $dp disable; output $hdmi mode {{.default_resolution}};  exec "sleep 3s && pactl set-default-sink {{.external_audio}}"
 
   # Back to normal: Enter or Escape.
   bindsym Return mode "default"

@@ -1,7 +1,3 @@
-" load plugins from vundle
-set nocompatible
-filetype off
-
 set autoread " Detect when a file is changed
 set clipboard=unnamedplus
 
@@ -96,11 +92,11 @@ let g:autoformat_remove_trailing_spaces = 0
 
 " luafile ~/.config/nvim/lua/telescope_settings.lua
 
-luafile ~/.config/nvim/lua/other_plugin_config.lua
+lua require("other_plugin_config")
 
 set completeopt=menu,menuone,noselect,noinsert,preview
 
-luafile ~/.config/nvim/lua/lsp_config.lua
+lua require("lsp_config")
 
 " Avoid showing message extra message when using completion
 set shortmess+=c

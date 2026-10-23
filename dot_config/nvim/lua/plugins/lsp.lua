@@ -75,7 +75,7 @@ return {
     },
     {
         'mrcjkb/rustaceanvim',
-        version = '^6', -- Recommended
+        version = '^7', -- Recommended
         lazy = false, -- This plugin is already lazy
     },
     {
@@ -85,8 +85,23 @@ return {
         -- cfg options
       },
     },
-    { "RRethy/vim-illuminate" },
     { "yorickpeterse/nvim-dd" },
+    {
+        "RRethy/vim-illuminate",
+        config = function()
+            require('illuminate').configure({})
+            vim.keymap.set('n', ']r', function() require('illuminate').goto_next_reference(true) end)
+            vim.keymap.set('n', '[r', function() require('illuminate').goto_prev_reference(true) end)
+            local function link_illuminate_highlights()
+                for _, kind in ipairs({ 'Text', 'Read', 'Write' }) do
+                    vim.api.nvim_set_hl(0, 'IlluminatedWord' .. kind, { bg = '#d9d2bd' })
+                end
+            end
+            link_illuminate_highlights()
+            -- Colorschemes clear highlight groups when they load, so reapply the links afterwards.
+            vim.api.nvim_create_autocmd('ColorScheme', { callback = link_illuminate_highlights })
+        end,
+    },
     {
         "hrsh7th/nvim-cmp",
         config = function()

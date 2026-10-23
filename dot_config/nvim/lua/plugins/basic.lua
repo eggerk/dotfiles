@@ -1,12 +1,6 @@
 return {
   { "Chiel92/vim-autoformat" },
   { "ntpeters/vim-better-whitespace" },
-  {
-    'numToStr/Comment.nvim',
-    config = function()
-      require('Comment').setup()
-    end
-  },
   { "powerman/vim-plugin-AnsiEsc" },
   {
     "nvim-telescope/telescope.nvim",
